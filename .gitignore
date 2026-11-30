@@ -21,3 +21,11 @@ Jasteri.sh
 *jstar_output/
 *jasteri*
 *jasterish*
+
+# Required project records must remain trackable despite global ignore rules.
+!AGENTS.md
+!REQUIREMENTS.md
+!DESIGN.md
+!TECHNICAL.md
+!CHANGELOG.md
+!TODO.md

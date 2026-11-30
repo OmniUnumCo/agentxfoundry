@@ -4,7 +4,8 @@ from datetime import datetime, timedelta
 from typing import Optional
 from cryptography.fernet import Fernet
 from passlib.context import CryptContext
-from jose import JWTError, jwt
+import jwt
+from jwt.exceptions import PyJWTError
 from fastapi import HTTPException, Depends, status
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel
@@ -75,7 +76,7 @@ def verify_token(credentials: HTTPAuthorizationCredentials = Depends(security)):
         if username is None:
             raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
         return TokenData(username=username)
-    except JWTError:
+    except PyJWTError:
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid token")
 
 def encrypt_data(data: str) -> str:

@@ -8,7 +8,6 @@ groq>=0.4.0
 # perplexity>=0.1.0  # Not available, use API directly
 # deepseek>=0.1.0  # Not available, use openai compatible
 # qwen>=0.1.0  # Not available, use transformers
-llama-cpp-python>=0.2.0
 # mistralai>=0.1.0  # Use groq or transformers
 fastapi>=0.100.0
 uvicorn>=0.23.0
@@ -32,12 +31,9 @@ pyttsx3>=2.90
 openai-whisper>=20240930
 sentence-transformers>=2.2.0
 cryptography>=41.0.0
-# Note: ecdsa is a dependency of python-jose. The ecdsa library has a known
-# Minerva timing attack vulnerability (CVE-2024-23342) that maintainers won't fix
-# (out of scope). However, python-jose[cryptography] prefers the cryptography
-# library for ECC operations, which has constant-time implementations.
 passlib>=1.7.0
-python-jose[cryptography]>=3.3.0
+# JWT handling uses PyJWT; asymmetric public keys are rejected for HMAC.
+PyJWT>=2.10.1,<3.0.0
 python-multipart>=0.0.6
 bcrypt>=4.0.0
 # For zero-trust
