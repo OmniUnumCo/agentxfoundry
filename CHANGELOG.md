@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Security
+- Replaced vulnerable `python-jose` with PyJWT and preserved HS256 application token behavior.
+- Removed unused `llama-cpp-python`, eliminating its vulnerable `diskcache` transitive dependency.
+- Added regression coverage proving DER public keys cannot be used as HS256 secrets.
+
 ### Planned
 - Database persistence layer
 - Advanced C2 communication workflows
